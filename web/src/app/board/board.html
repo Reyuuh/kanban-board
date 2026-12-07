@@ -1,0 +1,36 @@
+<div class="board">
+    @for (column of columns; track column.status) {
+    <div class="column">
+
+        <h2> {{ column.title }} </h2>
+
+        @if (column.status === 'todo') {
+            <input #titleInput placeholder="New task..." />
+            <button (click)="add(titleInput.value); titleInput.value = ''">Add</button>
+        }
+
+        @for (task of tasksFor( column.status); track task.id) {
+        <div class="card">
+            @if (editingId() === task.id) {
+                <input 
+                #editInput
+                [value]="task.title"
+                (keydown.enter)="saveEdit(task.id,editInput.value)"
+                (keydown.escape)="cancelEdit()"
+                />
+            } @else {
+                <span (dblclick)="startEdit(task.id)">{{ task.title }}</span>
+                <button (click)="remove(task.id)">X</button>
+            }
+            </div>
+
+        } 
+        
+        
+        @empty {
+        <p class="empty">No tasks</p>
+        }
+
+    </div>
+    }
+</div>

@@ -1,15 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
-import { TaskService } from './tasks/task.service';
+import { Board } from './board/board';
+
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [Board],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
-export class App {
-  private taskService =  inject(TaskService);
-   protected readonly tasks = toSignal(this.taskService.getTasks(), { initialValue: [] });
-}
+export class App {}
+
+

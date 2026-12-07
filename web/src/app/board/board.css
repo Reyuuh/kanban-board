@@ -1,0 +1,12 @@
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.column {
+    background-color: bisque;
+    border-style: solid;
+    border-radius: 10px;
+    border-width: 1px;
+    
+}
