@@ -1,6 +1,6 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
-import { Task } from './task.model';
+import { Task, TaskStatus } from './task.model';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
@@ -20,5 +20,9 @@ export class TaskService {
 
     deleteTask(id: string) {
         return this.http.delete<void>(`/api/tasks/${id}`);
+    }
+
+    moveTask(id: string, status: TaskStatus, order: number) {
+        return this.http.patch<Task>(`/api/tasks/${id}/move`, { status, order });
     }
 }

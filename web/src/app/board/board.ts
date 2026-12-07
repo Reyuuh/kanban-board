@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { TaskService } from '../tasks/task.service';
 import { Task, TaskStatus } from '../tasks/task.model';
+import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 
 @Component({
-  imports: [],
+  imports: [CdkDropListGroup, CdkDropList, CdkDrag,],
   selector: 'app-board',
   styleUrl: './board.css',
   templateUrl: './board.html',
@@ -64,15 +65,24 @@ export class Board {
   protected saveEdit(id: string, title: string) {
     const trimmed = title.trim();
     if (!trimmed) {
-      this.cancelEdit;
+      this.cancelEdit();
       return;
     }
 
-    this.taskService.renameTask(id, trimmed). subscribe(updated => {
+    this.taskService.renameTask(id, trimmed).subscribe(updated => {
       this.tasks.update(list => list.map(t => t.id === updated.id ? updated : t));
       this.cancelEdit();
     });
+  }
+  protected drop(event: CdkDragDrop<Task[]>) {
+    const task: Task = event.item.data;
+    const newStatus = event.container.id as TaskStatus;
+    const newOrder = event.currentIndex;
+
+    if (event.previousContainer === event.container && event.previousIndex === newOrder) {
+      return;
+    }
+    this.taskService.moveTask(task.id, newStatus, newOrder).subscribe(() => this.load());
 
   }
-
 }
