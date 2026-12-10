@@ -4,38 +4,24 @@
 
         <h2> {{ column.title }} </h2>
 
-        @if (column.status === 'todo') {
-            <input #titleInput placeholder="New task..." />
-            <button (click)="add(titleInput.value); titleInput.value = ''">Add</button>
-        }
-           <div class="list" 
-           cdkDropList
-           [id]="column.status"
-           [cdkDropListData]="tasksFor(column.status)"
-           (cdkDropListDropped)="drop($event)">
-        
-        @for (task of tasksFor( column.status); track task.id) {
-        <div class="card"
-        cdkDrag
-        [cdkDragData]="task"
-        [cdkDragDisabled]="editingId() === task.id"
-            >
-            @if (editingId() === task.id) {
-                <input 
-                #editInput
-                [value]="task.title"
-                (keydown.enter)="saveEdit(task.id,editInput.value)"
-                (keydown.escape)="cancelEdit()"
-                />
-            } @else {
+
+        <div class="list" cdkDropList [id]="column.status" [cdkDropListData]="taskFor(column.status)"
+            (cdkDropListDropped)="drop($event)">
+
+            @for (task of taskFor( column.status); track task.id) {
+            <div class="card" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id">
+                @if (editingId() === task.id) {
+                <input #editInput [value]="task.title" (keydown.enter)="saveEdit(task.id,editInput.value)"
+                    (keydown.escape)="cancelEdit()" />
+                } @else {
                 <span (dblclick)="startEdit(task.id)">{{ task.title }}</span>
                 <button (click)="remove(task.id)">X</button>
-            }
+                }
             </div>
-        } @empty {
-        <p class="empty">No tasks</p>
-        }
-           </div>
+            } @empty {
+            <p class="empty">No tasks</p>
+            }
+        </div>
     </div>
     }
 </div>

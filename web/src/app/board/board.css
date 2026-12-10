@@ -1,12 +1,21 @@
 .board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 24px;
+    
 }
 
 .column {
+    padding: 20px;
     background-color: bisque;
     border-style: solid;
     border-radius: 10px;
     border-width: 1px;
+  
     
+}
+
+.card {
+    padding: 5px;
 }
