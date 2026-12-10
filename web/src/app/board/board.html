@@ -9,7 +9,8 @@
             (cdkDropListDropped)="drop($event)">
 
             @for (task of taskFor( column.status); track task.id) {
-            <div class="card" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id">
+            <div class="card" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id"
+                [cdkDragStartDelay]="{ touch: 200, mouse: 0}">
                 @if (editingId() === task.id) {
                 <input #editInput [value]="task.title" (keydown.enter)="saveEdit(task.id,editInput.value)"
                     (keydown.escape)="cancelEdit()" />

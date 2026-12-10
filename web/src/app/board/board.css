@@ -1,21 +1,38 @@
 .board {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 16px;
-    padding: 24px;
-    
+    padding: 16px;
 }
 
 .column {
-    padding: 20px;
-    background-color: bisque;
-    border-style: solid;
-    border-radius: 10px;
-    border-width: 1px;
-  
-    
+    min-width: 0;
+    padding: 16px;
+    background: var(--column);
+    border-radius: var(--radius);
 }
 
+h2 { margin: 0 0 12px; font-size: 1rem;}
+
+.list {min-height:  80px;}
+
 .card {
-    padding: 5px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;}
+
+.card button:hover { color: crimson;}
+
+.empty { color: var(--muted); text-align: center; }
+
+@media (min-width: 700px) {
+    .board {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 24px;
+    }
 }
+
