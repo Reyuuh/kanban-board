@@ -4,39 +4,58 @@ import { Task, TaskStatus } from './task.model';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-    private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
 
-      private readonly _tasks = signal <Task[]>([]);
-      readonly tasks = this._tasks.asReadonly();
+  private readonly _tasks = signal<Task[]>([]);
+  readonly tasks = this._tasks.asReadonly();
 
-      load() {
-        this.http.get<Task[]>('/api/tasks')
-        .subscribe(tasks => this._tasks.set(tasks));
-      }
+  load() {
+    this.http.get<Task[]>('/api/tasks')
+      .subscribe(tasks => this._tasks.set(tasks));
+  }
 
-      add(title: string) {
-        this.http.post<Task>('/api/tasks', { title })
-        .subscribe(created => this._tasks.update(list => [...list, created]))
-      }
+  add(title: string) {
+    this.http.post<Task>('/api/tasks', { title })
+      .subscribe(created => this._tasks.update(list => [...list, created]))
+  }
 
-      rename(id: string, title: string) {
-        this.http.patch<Task>(`/api/tasks/${id}`, { title })
-        .subscribe(updated => this._tasks.update( list => 
-            list.map(t => t.id === updated.id ? updated : t )));
-      }
+  rename(id: string, title: string) {
+    this.http.patch<Task>(`/api/tasks/${id}`, { title })
+      .subscribe(updated => this._tasks.update(list =>
+        list.map(t => t.id === updated.id ? updated : t)));
+  }
 
-      remove(id: string) {
-        this.http.delete<void>(`/api/tasks/${id}`)
-        .subscribe(() => this. _tasks.update(list => list.filter(t => t.id !== id)));
-      }
+  remove(id: string) {
+    this.http.delete<void>(`/api/tasks/${id}`)
+      .subscribe(() => this._tasks.update(list => list.filter(t => t.id !== id)));
+  }
 
-      move(id: string, status: TaskStatus, order: number) {
-        this.http.patch<Task>(`/api/tasks/${id}/move`, { status, order})
-        .subscribe(() => this.load());
-      }
-    
-    
+  move(id: string, status: TaskStatus, order: number) {
+    const before = this._tasks();
 
-    
+    const task = before.find(t => t.id === id);
+    if (!task) return;
+
+    const others = before.filter(t => t.id !==id );
+
+    const column = others.filter(t => t.status === status);
+
+    column.splice(order, 0, { ...task, status });
+
+    const renumbered = column.map((t, i) => ({ ...t, order: i }));
+
+    const rest = others.filter(t => t.status !== status);
+    this._tasks.set([...rest, ...renumbered]);
+
+    this.http.patch<Task>(`/api/tasks/${id}/move`, { status, order })
+      .subscribe({
+        error: () => this._tasks.set(before),
+
+      });
+  }
+
+
+
+
 }
