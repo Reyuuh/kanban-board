@@ -1,8 +1,8 @@
-<div class="board" cdkDropListGroup>
+<div class="board" cdkDropListGroup cdkScrollable>
     @for (column of columns; track column.status) {
     <div class="column">
 
-        <h2> {{ column.title }} </h2>
+        <h2> <span class="dot" [style.background]="column.color"></span> {{ column.title }} {{ taskFor( column.status).length }} </h2>
 
 
         <div class="list" cdkDropList [id]="column.status" [cdkDropListData]="taskFor(column.status)"
@@ -12,7 +12,7 @@
             <div class="card" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id"
                 [cdkDragStartDelay]="{ touch: 200, mouse: 0}">
                 @if (editingId() === task.id) {
-                <input #editInput [value]="task.title" (keydown.enter)="saveEdit(task.id,editInput.value)"
+                <input #editInput maxlength="200" [value]="task.title" (keydown.enter)="saveEdit(task.id,editInput.value)"
                     (keydown.escape)="cancelEdit()" />
                 } @else {
                 <span (dblclick)="startEdit(task.id)">{{ task.title }}</span>

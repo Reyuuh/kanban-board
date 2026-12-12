@@ -2,9 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { TaskService } from '../tasks/task.service';
 import { Task, TaskStatus } from '../tasks/task.model';
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
-
+import { CdkScrollable } from '@angular/cdk/scrolling';
 @Component({
-  imports: [CdkDropListGroup, CdkDropList, CdkDrag],
+  imports: [CdkDropListGroup, CdkDropList, CdkDrag, CdkScrollable],
   selector: 'app-board',
   styleUrl: './board.css',
   templateUrl: './board.html',
@@ -16,10 +16,10 @@ export class Board {
   protected readonly editingId = signal<string | null>(null);
 
 
-  protected readonly columns: { status: TaskStatus; title: string }[] = [
-    { status: 'todo', title: 'To do' },
-    { status: 'doing', title: 'Doing' },
-    { status: 'done', title: 'Done' },
+  protected readonly columns: { status: TaskStatus; title: string, color: string}[] = [
+    { status: 'todo', title: 'To do', color: '#7c7889' },
+    { status: 'doing', title: 'Doing', color: '#800080' },
+    { status: 'done', title: 'Done', color: '#013220' },
 
   ];
 
