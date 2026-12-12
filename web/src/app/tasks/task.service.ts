@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Task, TaskStatus } from './task.model';
+import { finalize } from "rxjs";
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
@@ -10,14 +11,36 @@ export class TaskService {
   private readonly _tasks = signal<Task[]>([]);
   readonly tasks = this._tasks.asReadonly();
 
+  private readonly _loading = signal(false);
+  readonly loading = this._loading.asReadonly();
+
+  private readonly _error = signal<string | null>(null);
+  readonly error = this._error.asReadonly();
+
+  clearError() {
+    this._error.set(null);
+  }
+
   load() {
+
+    this._loading.set(true);
+    this._error.set(null);
+
+
     this.http.get<Task[]>('/api/tasks')
-      .subscribe(tasks => this._tasks.set(tasks));
+      .pipe(finalize(() => this._loading.set(false)))
+      .subscribe({
+        next: tasks => this._tasks.set(tasks),
+        error: () => this._error.set("Couldn't load tasks"),
+      });
   }
 
   add(title: string) {
     this.http.post<Task>('/api/tasks', { title })
-      .subscribe(created => this._tasks.update(list => [...list, created]))
+      .subscribe({
+        next: created => this._tasks.update(list => [...list, created]),
+        error: () => this._error.set("Couldn't add task"),
+      });
   }
 
   rename(id: string, title: string) {
@@ -37,7 +60,7 @@ export class TaskService {
     const task = before.find(t => t.id === id);
     if (!task) return;
 
-    const others = before.filter(t => t.id !==id );
+    const others = before.filter(t => t.id !== id);
 
     const column = others.filter(t => t.status === status);
 

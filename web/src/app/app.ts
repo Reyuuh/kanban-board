@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Board } from './board/board';
 import { TaskForm } from './task-form/task-form';
+import { TaskService } from './tasks/task.service';
 
 
 @Component({
@@ -9,6 +10,8 @@ import { TaskForm } from './task-form/task-form';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  protected readonly taskService = inject(TaskService)
+}
 
 

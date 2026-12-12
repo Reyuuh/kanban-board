@@ -13,6 +13,7 @@ export class Board {
 
   private taskService = inject(TaskService);
   protected readonly tasks = this.taskService.tasks;
+  protected readonly loading = this.taskService.loading;
   protected readonly editingId = signal<string | null>(null);
 
 

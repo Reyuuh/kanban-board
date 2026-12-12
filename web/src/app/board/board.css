@@ -34,7 +34,7 @@ h2 {
     background: #fff;
     margin-top: 1rem;
     border-radius: var(--radius);
-    
+
 }
 
 .card button {
@@ -67,6 +67,12 @@ h2 {
     border-radius: 50%;
     background: gray;
 }
+
+.loading {
+    text-align: center;
+    opacity: 0.6;
+}
+
 /*Desktop*/
 @media (min-width: 920px) {
     .board {

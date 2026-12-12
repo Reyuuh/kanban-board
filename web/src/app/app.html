@@ -2,5 +2,10 @@
     <h1>Kanban</h1>
     <app-task-form />
 </header>
-
+@if (taskService.error(); as message) {
+<div class="error" role="alert">
+    <span>{{ message }}</span>
+    <button (click)="taskService.clearError()">X</button>
+</div>
+}
 <app-board />

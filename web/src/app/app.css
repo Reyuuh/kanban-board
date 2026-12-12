@@ -10,6 +10,24 @@ header {
 
 h1 {margin: 0; font-size: 1.5rem;}
 
+.error {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 24px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fde8e8;
+    color: #8a1c1c;
+}
+
+.error button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+}
+
 /*DESKTOPS */
 @media (min-width: 920px) {
     header {
