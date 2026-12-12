@@ -1,0 +1,17 @@
+button {
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+button:hover{
+    color: crimson;
+}
+
+span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

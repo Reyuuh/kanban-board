@@ -13,16 +13,18 @@
             (cdkDropListDropped)="drop($event)">
 
             @for (task of taskFor( column.status); track task.id) {
-            <div class="card" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id"
-                [cdkDragStartDelay]="{ touch: 200, mouse: 0}">
-                @if (editingId() === task.id) {
-                <input #editInput maxlength="200" [value]="task.title" (keydown.enter)="saveEdit(task.id,editInput.value)"
-                    (keydown.escape)="cancelEdit()" />
-                } @else {
-                <span (dblclick)="startEdit(task.id)">{{ task.title }}</span>
-                <button (click)="remove(task.id)">X</button>
-                }
-            </div>
+           <app-task-card class="card" cdkDrag 
+           [cdkDragData]="task"
+           [cdkDragDisabled]="editingId() === task.id"
+           [cdkDragStartDelay]="{ touch: 200, mouse: 0 } "
+           [task]="task"
+           [editing]="editingId() === task.id"
+           (editStart)="startEdit(task.id)"
+           (rename)="saveEdit(task.id,$event)"
+           (editCancel)="cancelEdit()"
+           (remove)="remove(task.id)"/>
+
+
             } @empty {
             <p class="empty">No tasks</p>
             }

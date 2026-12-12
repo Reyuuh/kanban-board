@@ -3,8 +3,9 @@ import { TaskService } from '../tasks/task.service';
 import { Task, TaskStatus } from '../tasks/task.model';
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { CdkScrollable } from '@angular/cdk/scrolling';
+import { TaskCard } from '../task-card/task-card';
 @Component({
-  imports: [CdkDropListGroup, CdkDropList, CdkDrag, CdkScrollable],
+  imports: [CdkDropListGroup, CdkDropList, CdkDrag, CdkScrollable, TaskCard],
   selector: 'app-board',
   styleUrl: './board.css',
   templateUrl: './board.html',

@@ -1,0 +1,8 @@
+@if (editing()) {
+    <input #editInput maxlength="200" [value]="task().title"
+     (keydown.enter)="rename.emit(editInput.value)"
+     (keydown.escape)="editCancel.emit()" />
+} @else {
+    <span (dblclick)="editStart.emit()">{{ task().title }}</span>
+    <button (click)="remove.emit()">X</button>
+}
