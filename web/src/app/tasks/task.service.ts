@@ -47,21 +47,21 @@ export class TaskService {
     this.http.patch<Task>(`/api/tasks/${id}`, { title })
       .subscribe({
         next: updated => this._tasks.update(list =>
-         list.map(t => t.id === updated.id ? updated : t)),
-        error: () => this._error.set("couldn't rename task"),
+          list.map(t => t.id === updated.id ? updated : t)),
+        error: () => this._error.set("Couldn't rename task"),
       });
   }
 
- 
+
 
   remove(id: string) {
     this.http.delete<void>(`/api/tasks/${id}`)
       .subscribe({
         next: () => this._tasks.update(list => list.filter(t => t.id !== id)),
-        error:() => this._error.set("Couldn't delete task"),
+        error: () => this._error.set("Couldn't delete task"),
       });
   }
-  
+
 
   move(id: string, status: TaskStatus, order: number) {
     const before = this._tasks();
@@ -82,7 +82,8 @@ export class TaskService {
 
     this.http.patch<Task>(`/api/tasks/${id}/move`, { status, order })
       .subscribe({
-        error: () => {this._tasks.set(before);
+        error: () => {
+          this._tasks.set(before);
           this._error.set("Couldn't move task");
         },
       });
