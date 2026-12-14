@@ -1,7 +1,7 @@
 button {
     border: none;
     background: none;
-    color: var(--muted);
+    color: var(--color-muted);
     cursor: pointer;
     min-width: 44px;
     min-height: 44px;

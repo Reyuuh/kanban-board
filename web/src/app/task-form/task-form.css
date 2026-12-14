@@ -4,17 +4,16 @@ input {
     flex: 1;
     min-width: 0;
     padding: 8px 12px;
-    border: 1px solid #8a92a3;
-    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     min-height: 44px;
 }
 
 button {
     padding: 8px 16px;
     border: none;
-    border-radius: var(--radius);
-    background: var(--accent);
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
     color: white;
-    cursor: pointer;
     min-height: 44px;
 }

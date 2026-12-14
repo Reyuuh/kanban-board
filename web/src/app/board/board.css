@@ -9,8 +9,8 @@
 .column {
     min-width: 0;
     padding: 16px;
-    background: var(--column);
-    border-radius: var(--radius);
+    background: var(--color-column);
+    border-radius: var(--radius-md);
 }
 
 h2 {
@@ -29,19 +29,18 @@ h2 {
     padding: 12px;
     border: none;
     gap: 20px;
-    color: var(--text);
+    color: var(--color-text);
     cursor: grab;
     background: #fff;
     margin-top: 1rem;
-    border-radius: var(--radius);
+    border-radius: var(--radius-md);
 
 }
 
 .card button {
     border: none;
     background: none;
-    color: var(--muted);
-    cursor: pointer;
+    color: var(--color-muted);
     min-width: 44px;
     min-height: 44px;
 }
@@ -56,7 +55,7 @@ h2 {
 }
 
 .empty {
-    color: var(--muted);
+    color: var(--color-muted);
     text-align: center;
 }
 

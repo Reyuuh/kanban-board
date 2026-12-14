@@ -19,9 +19,9 @@ export class Board {
 
 
   protected readonly columns: { status: TaskStatus; title: string, color: string}[] = [
-    { status: 'todo', title: 'To do', color: '#7c7889' },
-    { status: 'doing', title: 'Doing', color: '#800080' },
-    { status: 'done', title: 'Done', color: '#013220' },
+    { status: 'todo', title: 'To do', color: 'var(--color-status-todo)' },
+    { status: 'doing', title: 'In progress', color: 'var(--color-status-in-progress)' },
+    { status: 'done', title: 'Done', color: 'var(--color-status-done)' },
 
   ];
 
