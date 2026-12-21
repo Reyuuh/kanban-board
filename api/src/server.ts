@@ -5,6 +5,7 @@ import express from 'express'
 import mongoose from 'mongoose'
 import { tasksRouter } from './routes/tasks.routes.js';
 import { requireOwner } from './middleware/owner.js'
+import { deleteOldBoards } from './cleanup.js'
 
 const app = express();
 
@@ -16,6 +17,17 @@ app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+});
+
+app.get ('/api/cleanup', async ( req, res) => {
+    const secret = process.env.CRON_SECRET;
+    if(!secret || req.get('Authorization') !== `Bearer ${secret}`) {
+        res.status(401).json({ error: 'Unauthorized' });
+        return;
+    }
+
+    const deleted = await deleteOldBoards(30);
+    res.json(deleted);
 });
 
 
