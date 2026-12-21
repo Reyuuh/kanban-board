@@ -1,11 +1,25 @@
 import { Router } from 'express';
 import { Task, STATUSES } from '../models/tasks.model.js'
+import { Board } from '../models/board.models.js';
+import { exampleTasks } from '../seed/example-tasks.js';
 
 export const tasksRouter = Router();
 
 //GET
 
 tasksRouter.get('/', async (req, res) => {
+
+    const result = await Board.updateOne(
+        { _id: req.ownerId },
+        { $set: { lastSeenAt: new Date() } },
+        { upsert: true },
+    );
+
+    if (result.upsertedCount === 1) {
+        await Task.insertMany(exampleTasks(req.ownerId));
+    }
+
+
     const tasks = await Task.find({ ownerId: req.ownerId }).sort({ status: 1, order: 1 });
     res.json(tasks);
 });
