@@ -17,12 +17,22 @@
 :host(:hover) {
     box-shadow: 0 7px 15px rgb(38 28 53 / 0.08);
 }
-
-input {
+input,
+textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid var(--color-border);
     border-radius: 8px;
+    resize: vertical;
+    font: inherit;
+}
+
+.description {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    white-space: pre-line;
+
 }
 
 .edit-actions {

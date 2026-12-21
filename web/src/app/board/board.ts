@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { TaskService } from '../tasks/task.service';
-import { Task, TaskStatus } from '../tasks/task.model';
+import { Task, TaskStatus, TaskEdit } from '../tasks/task.model';
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { CdkScrollable } from '@angular/cdk/scrolling';
 import { TaskCard } from '../task-card/task-card';
@@ -45,11 +45,11 @@ export class Board {
     this.editingId.set(null);
   }
 
-  protected saveEdit(id: string, title: string) {
-    const trimmed = title.trim();
-    if (trimmed) this.taskService.rename(id, trimmed);
-    this.cancelEdit();
-  }
+ protected saveEdit(id: string, changes: TaskEdit) {
+  const title = changes.title.trim();
+  if (title) this.taskService.update(id, {title, description: changes.description.trim() });
+  this.cancelEdit();
+ }
 
   protected drop(event: CdkDragDrop<Task[]>) {
     const task: Task = event.item.data;

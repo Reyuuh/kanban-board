@@ -26,48 +26,57 @@ tasksRouter.post('/', async (req, res) => {
 
 });
 
-//PATCH ändra titlar
+//PATCH change titles
 
 tasksRouter.patch('/:id', async (req, res) => {
-   
-    if(typeof req.body?.title !== 'string') {
-        res.status(400).json({ error: 'title krävs'});
+
+    const { title, description } = req.body ?? {};
+
+
+    const update: { title?: string; description?: string } = {};
+    if (typeof title === 'string') update.title = title;
+    if (typeof description === 'string') update.description = description;
+
+    if (Object.keys(update).length === 0) {
+        res.status(400).json({ error: 'title or description is needed' });
         return;
     }
 
     const task = await Task.findByIdAndUpdate(
         req.params.id,
-        { title: req.body?.title },
+        update,
         { returnDocument: 'after', runValidators: true },
     );
 
     if (!task) {
-        res.status(404).json({ error: 'Uppgiften finns inte' });
+        res.status(404).json({ error: 'Task does not exist' });
         return;
     }
+
     res.json(task);
+
 });
 
 //PATCH flytta en uppgift (drag and drop)
 
 tasksRouter.patch('/:id/move', async (req, res) => {
     const { status, order } = req.body ?? {};
-    
-    if (!(STATUSES as readonly string[]).includes(status) || !Number.isInteger(order) || order < 0 ) {
+
+    if (!(STATUSES as readonly string[]).includes(status) || !Number.isInteger(order) || order < 0) {
         res.status(400).json({ error: 'status och order (heltal >= 0 krävs)' });
         return;
     }
 
     const task = await Task.findById(req.params.id);
-    if(!task) {
-        res.status(404).json({ error: 'Uppgiften finns inte'})
+    if (!task) {
+        res.status(404).json({ error: 'Uppgiften finns inte' })
         return;
     }
 
     // 1. Close the gap in the old column
     await Task.updateMany(
-        { status: task.status, order: {$gt: task.order } },
-        { $inc: {order: -1 } },
+        { status: task.status, order: { $gt: task.order } },
+        { $inc: { order: -1 } },
     );
 
     // 2. Don't allow a position past the end of the new column
@@ -77,12 +86,12 @@ tasksRouter.patch('/:id/move', async (req, res) => {
     // 3. Make room in the new column
     await Task.updateMany(
         { status, order: { $gte: newOrder }, _id: { $ne: task._id } },
-        { $inc: { order: 1} },
+        { $inc: { order: 1 } },
     );
 
     // 4. Put the task in its new place
     task.status = status;
-    task.order =  newOrder;
+    task.order = newOrder;
     await task.save();
 
     res.json(task);

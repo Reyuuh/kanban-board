@@ -1,11 +1,13 @@
 @if (editing()) {
-<input #editInput maxlength="200" [value]="task().title" (keydown.enter)="rename.emit(editInput.value)"
+<input #editInput maxlength="200" [value]="task().title" (keydown.enter)="save.emit({ title: editInput.value, description: editDescription.value })"
     (keydown.escape)="editCancel.emit()" />
-    <div class="edit-actions">
-         <button class="cancel" (click)="editCancel.emit()">Cancel</button>
-         <button class="save" (click)="rename.emit(editInput.value)">Save</button>
-    </div>
-} @else { 
+<textarea #editDescription maxlength="1000" rows="3" placeholder="Add a description..."
+    [value]="task().description"></textarea>
+<div class="edit-actions">
+    <button class="cancel" (click)="editCancel.emit()">Cancel</button>
+    <button class="save" (click)="save.emit({ title: editInput.value, description: editDescription.value })">Save</button>
+</div>
+} @else {
 <div class="top">
     <span (dblclick)="editStart.emit()">{{ task().title }}</span>
     <button [cdkMenuTriggerFor]="menu" aria-label="Task options">•••</button>
@@ -16,6 +18,9 @@
         </div>
     </ng-template>
 </div>
+@if (task().description) {
+    <p class="description">{{ task().description }}</p>
+}
 <div class="meta">
     Created {{ task().createdAt | date: 'MMM d' }}
 </div>

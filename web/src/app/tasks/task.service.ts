@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
-import { Task, TaskStatus } from './task.model';
+import { Task, TaskEdit, TaskStatus } from './task.model';
 import { finalize } from "rxjs";
 
 @Injectable({ providedIn: 'root' })
@@ -43,12 +43,12 @@ export class TaskService {
       });
   }
 
-  rename(id: string, title: string) {
-    this.http.patch<Task>(`/api/tasks/${id}`, { title })
+  update(id: string, changes: TaskEdit) {
+    this.http.patch<Task>(`/api/tasks/${id}`,  changes )
       .subscribe({
         next: updated => this._tasks.update(list =>
           list.map(t => t.id === updated.id ? updated : t)),
-        error: () => this._error.set("Couldn't rename task"),
+        error: () => this._error.set("Couldn't update task"),
       });
   }
 

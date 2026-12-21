@@ -17,7 +17,7 @@
             @for (task of columnTasks; track task.id) {
             <app-task-card cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id"
                 [cdkDragStartDelay]="{ touch: 200, mouse: 0 } " [task]="task" [editing]="editingId() === task.id"
-                (editStart)="startEdit(task.id)" (rename)="saveEdit(task.id,$event)" (editCancel)="cancelEdit()"
+                (editStart)="startEdit(task.id)" (save)="saveEdit(task.id,$event)" (editCancel)="cancelEdit()"
                 (remove)="remove(task.id)" />
 
 

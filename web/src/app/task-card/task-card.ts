@@ -1,7 +1,7 @@
 import { Component, input, output, viewChild, effect, ElementRef } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
-import { Task } from '../tasks/task.model';
+import { Task, TaskEdit } from '../tasks/task.model';
 
 @Component({
   imports: [DatePipe, CdkMenu, CdkMenuItem, CdkMenuTrigger],
@@ -15,7 +15,7 @@ export class TaskCard {
   readonly editing = input(false);
 
   readonly editStart = output<void>();
-  readonly rename = output<string>();
+  readonly save = output<TaskEdit>();
   readonly editCancel = output<void>();
   readonly remove = output<void>();
 
