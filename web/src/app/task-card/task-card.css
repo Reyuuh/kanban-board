@@ -1,22 +1,39 @@
 :host {
 
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    flex-direction: column;
     padding: 12px;
-    gap: 20px;
+    gap: 8px;
     color: var(--color-text);
     cursor: grab;
     background: var(--color-card);
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
     box-shadow: 0 1px 2px rgb(38 28 53 / 0.05);
-    transition:  box-shadow 150ms;
+    transition: box-shadow 150ms;
 
 }
 
 :host(:hover) {
     box-shadow: 0 7px 15px rgb(38 28 53 / 0.08);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    min-width: 140px;
+    box-shadow: 0 15px 20px rgb(38 28 53 / 0.05);
 }
 
 button {
@@ -30,6 +47,31 @@ button {
 
 button:hover {
     color: crimson;
+}
+
+
+.menu button {
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    color: var(--color-text);
+    border-radius: 8px;
+}
+
+.menu button:hover {
+    background: var(--color-accent-soft);
+}
+
+.menu .danger {
+    color: crimson;
+}
+
+
+.meta {
+    border-top: 1px solid var(--color-border);
+    padding-top: 8px;
+    font-size: 0.75rem;
+    color: var(--color-muted);
 }
 
 span {

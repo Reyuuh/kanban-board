@@ -1,8 +1,10 @@
 import { Component, input, output } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger  } from '@angular/cdk/menu';
 import { Task } from '../tasks/task.model';
 
 @Component({
-  imports: [],
+  imports: [DatePipe, CdkMenu, CdkMenuItem, CdkMenuTrigger],
   selector: 'app-task-card',
   styleUrl: './task-card.css',
   templateUrl: './task-card.html',

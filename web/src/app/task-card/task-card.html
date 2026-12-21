@@ -1,8 +1,20 @@
 @if (editing()) {
-    <input #editInput maxlength="200" [value]="task().title"
-     (keydown.enter)="rename.emit(editInput.value)"
-     (keydown.escape)="editCancel.emit()" />
+<input #editInput maxlength="200" [value]="task().title" (keydown.enter)="rename.emit(editInput.value)"
+    (keydown.escape)="editCancel.emit()" />
 } @else {
+<div class="top">
     <span (dblclick)="editStart.emit()">{{ task().title }}</span>
-    <button (click)="remove.emit()">X</button>
+    <button [cdkMenuTriggerFor]="menu" aria-label="Task options">•••</button>
+    <ng-template #menu>
+        <div class="menu" cdkMenu>
+            <button cdkMenuItem (cdkMenuItemTriggered)="editStart.emit()">Edit</button>
+            <button class="danger" cdkMenuItem (cdkMenuItemTriggered)="remove.emit()">Delete</button>
+        </div>
+    </ng-template>
+</div>
+<div class="meta">
+    Created {{ task().createdAt | date: 'MMM d' }}
+</div>
+
+
 }
