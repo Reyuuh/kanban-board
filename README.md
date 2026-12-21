@@ -4,7 +4,7 @@ A full-stack Kanban board built with **Angular 22** and an **Express + MongoDB**
 
 I built it to get properly comfortable with modern Angular (signals, standalone components, the new control flow). Before this I mostly worked in React, so I wanted a project where I had to do things "the Angular way" instead of translating React habits.
 
-**Live demo:** [LIVE_DEMO_URL](LIVE_DEMO_URL)
+**Live demo:** [LIVE_DEMO_URL](kanban-snowy-eight.vercel.app)
 
 ![Screenshot of the Kanban board](docs/screenshot.png)
 
