@@ -1,6 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, viewChild, effect, ElementRef } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { CdkMenu, CdkMenuItem, CdkMenuTrigger  } from '@angular/cdk/menu';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { Task } from '../tasks/task.model';
 
 @Component({
@@ -18,4 +18,17 @@ export class TaskCard {
   readonly rename = output<string>();
   readonly editCancel = output<void>();
   readonly remove = output<void>();
+
+  private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
+
+  constructor() {
+    effect(() => {
+      const input = this.editInput();
+      if (input) {
+        input.nativeElement.focus();
+        input.nativeElement.select();
+      }
+    });
+  }
+
 }

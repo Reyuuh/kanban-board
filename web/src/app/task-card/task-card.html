@@ -1,7 +1,11 @@
 @if (editing()) {
 <input #editInput maxlength="200" [value]="task().title" (keydown.enter)="rename.emit(editInput.value)"
     (keydown.escape)="editCancel.emit()" />
-} @else {
+    <div class="edit-actions">
+         <button class="cancel" (click)="editCancel.emit()">Cancel</button>
+         <button class="save" (click)="rename.emit(editInput.value)">Save</button>
+    </div>
+} @else { 
 <div class="top">
     <span (dblclick)="editStart.emit()">{{ task().title }}</span>
     <button [cdkMenuTriggerFor]="menu" aria-label="Task options">•••</button>

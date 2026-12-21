@@ -18,6 +18,28 @@
     box-shadow: 0 7px 15px rgb(38 28 53 / 0.08);
 }
 
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.save {
+    border-radius: 8px;
+}
+
+.save:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+}
+
 .top {
     display: flex;
     justify-content: space-between;
