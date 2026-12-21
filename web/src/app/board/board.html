@@ -1,28 +1,24 @@
 @if (loading()) {
-    <p class="loading">Loading tasks</p>
+<p class="loading">Loading tasks</p>
 }
 
 <div class="board" cdkDropListGroup cdkScrollable>
     @for (column of columns; track column.status) {
+    @let columnTasks = taskFor(column.status);
     <div class="column">
 
-        <h2> <span class="dot" [style.background]="column.color"></span> {{ column.title }} {{ taskFor( column.status).length }} </h2>
+        <h2><span class="dot" [style.background]="column.color"></span> {{ column.title }}<span
+                class="count">{{columnTasks.length}}</span></h2>
 
 
-        <div class="list" cdkDropList [id]="column.status" [cdkDropListData]="taskFor(column.status)"
+        <div class="list" cdkDropList [id]="column.status" [cdkDropListData]="columnTasks"
             (cdkDropListDropped)="drop($event)">
 
-            @for (task of taskFor( column.status); track task.id) {
-           <app-task-card class="card" cdkDrag 
-           [cdkDragData]="task"
-           [cdkDragDisabled]="editingId() === task.id"
-           [cdkDragStartDelay]="{ touch: 200, mouse: 0 } "
-           [task]="task"
-           [editing]="editingId() === task.id"
-           (editStart)="startEdit(task.id)"
-           (rename)="saveEdit(task.id,$event)"
-           (editCancel)="cancelEdit()"
-           (remove)="remove(task.id)"/>
+            @for (task of columnTasks; track task.id) {
+            <app-task-card cdkDrag [cdkDragData]="task" [cdkDragDisabled]="editingId() === task.id"
+                [cdkDragStartDelay]="{ touch: 200, mouse: 0 } " [task]="task" [editing]="editingId() === task.id"
+                (editStart)="startEdit(task.id)" (rename)="saveEdit(task.id,$event)" (editCancel)="cancelEdit()"
+                (remove)="remove(task.id)" />
 
 
             } @empty {

@@ -1,3 +1,24 @@
+:host {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px;
+    gap: 20px;
+    color: var(--color-text);
+    cursor: grab;
+    background: var(--color-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 2px rgb(38 28 53 / 0.05);
+    transition:  box-shadow 150ms;
+
+}
+
+:host(:hover) {
+    box-shadow: 0 7px 15px rgb(38 28 53 / 0.08);
+}
+
 button {
     border: none;
     background: none;
@@ -7,11 +28,12 @@ button {
     min-height: 44px;
 }
 
-button:hover{
+button:hover {
     color: crimson;
 }
 
 span {
     min-width: 0;
     overflow-wrap: anywhere;
+    font-weight: 500;
 }
