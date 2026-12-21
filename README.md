@@ -6,7 +6,7 @@ I built it to get properly comfortable with modern Angular (signals, standalone 
 
 **Live demo:** [kanban-snowy-eight.vercel.app](https://kanban-snowy-eight.vercel.app)
 
-![Screenshot of the Kanban board](/web/public/images/Early-kanban-project.png)
+![Screenshot of the Kanban board](/web/public/images/Early-kanban-concept.png)
 
 ---
 
