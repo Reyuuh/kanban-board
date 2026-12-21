@@ -4,6 +4,7 @@ import type {ErrorRequestHandler} from 'express'
 import express from 'express'
 import mongoose from 'mongoose'
 import { tasksRouter } from './routes/tasks.routes.js';
+import { requireOwner } from './middleware/owner.js'
 
 const app = express();
 
@@ -18,7 +19,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 
-app.use('/api/tasks', tasksRouter);
+app.use('/api/tasks', requireOwner, tasksRouter);
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof mongoose.Error.CastError) {

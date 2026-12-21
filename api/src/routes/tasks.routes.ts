@@ -5,8 +5,8 @@ export const tasksRouter = Router();
 
 //GET
 
-tasksRouter.get('/', async (_req, res) => {
-    const tasks = await Task.find().sort({ status: 1, order: 1 });
+tasksRouter.get('/', async (req, res) => {
+    const tasks = await Task.find({ ownerId: req.ownerId }).sort({ status: 1, order: 1 });
     res.json(tasks);
 });
 
@@ -18,10 +18,10 @@ tasksRouter.post('/', async (req, res) => {
 
     // find the task with the highest order in the column
 
-    const last = await Task.findOne({ status }).sort({ order: -1 });
+    const last = await Task.findOne({ ownerId: req.ownerId, status }).sort({ order: -1 });
     const order = last ? last.order + 1 : 0;
 
-    const task = await Task.create({ title: req.body?.title, status, order });
+    const task = await Task.create({ title: req.body?.title, status, order, ownerId: req.ownerId });
     res.status(201).json(task);
 
 });
@@ -42,8 +42,8 @@ tasksRouter.patch('/:id', async (req, res) => {
         return;
     }
 
-    const task = await Task.findByIdAndUpdate(
-        req.params.id,
+    const task = await Task.findOneAndUpdate(
+        { _id: req.params.id, ownerId: req.ownerId },
         update,
         { returnDocument: 'after', runValidators: true },
     );
@@ -67,7 +67,7 @@ tasksRouter.patch('/:id/move', async (req, res) => {
         return;
     }
 
-    const task = await Task.findById(req.params.id);
+    const task = await Task.findOne({ _id: req.params.id, ownerId: req.ownerId });
     if (!task) {
         res.status(404).json({ error: 'Uppgiften finns inte' })
         return;
@@ -75,17 +75,17 @@ tasksRouter.patch('/:id/move', async (req, res) => {
 
     // 1. Close the gap in the old column
     await Task.updateMany(
-        { status: task.status, order: { $gt: task.order } },
+        { ownerId: req.ownerId, status: task.status, order: { $gt: task.order }},
         { $inc: { order: -1 } },
     );
 
     // 2. Don't allow a position past the end of the new column
-    const count = await Task.countDocuments({ status, _id: { $ne: task._id } });
+    const count = await Task.countDocuments({ ownerId: req.ownerId, status, _id: { $ne: task._id } });
     const newOrder = Math.min(order, count);
 
     // 3. Make room in the new column
     await Task.updateMany(
-        { status, order: { $gte: newOrder }, _id: { $ne: task._id } },
+        { ownerId: req.ownerId, status, order:{$gte: newOrder }, _id: { $ne: task._id } },
         { $inc: { order: 1 } },
     );
 
@@ -102,7 +102,7 @@ tasksRouter.patch('/:id/move', async (req, res) => {
 //DELETE 
 
 tasksRouter.delete('/:id', async (req, res) => {
-    const task = await Task.findByIdAndDelete(req.params.id)
+    const task = await Task.findOneAndDelete({ _id: req.params.id, ownerId: req.ownerId });
     if (!task) {
         res.status(404).json({ error: 'Uppgiften finns inte' });
         return;

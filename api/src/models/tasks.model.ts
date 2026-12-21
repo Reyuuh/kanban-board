@@ -8,6 +8,7 @@ const taskSchema = new Schema(
         status: { type: String, enum: STATUSES, default: 'todo', required: true },
         order: { type: Number, required: true, default: 0 },
         description: { type: String, trim: true, maxlength: 1000, default: ''},
+        ownerId: {type: String, required: true, index: true},
     },
     {
         timestamps: true,
@@ -22,6 +23,8 @@ const taskSchema = new Schema(
     },
 );
 
-taskSchema.index({ status: 1, order: 1 });
+taskSchema.index({ ownerId: 1, status: 1, order: 1 });
+
+
 
 export const Task = model('Task', taskSchema);
