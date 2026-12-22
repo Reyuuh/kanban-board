@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { Task, STATUSES, PRIORITIES } from '../models/tasks.model.js'
+import { Task, STATUSES, PRIORITIES, TAGS} from '../models/tasks.model.js'
 import { Board } from '../models/board.models.js';
 import { exampleTasks } from '../seed/example-tasks.js';
 
@@ -44,10 +44,10 @@ tasksRouter.post('/', async (req, res) => {
 
 tasksRouter.patch('/:id', async (req, res) => {
 
-    const { title, description, dueDate, priority } = req.body ?? {};
+    const { title, description, dueDate, priority, tag } = req.body ?? {};
 
 
-    const update: { title?: string; description?: string; dueDate?: Date | null; priority?: string } = {};
+    const update: { title?: string; description?: string; dueDate?: Date | null; priority?: string; tag?: string | null } = {};
     if (typeof title === 'string') update.title = title;
     if (typeof description === 'string') update.description = description;
 
@@ -69,8 +69,16 @@ tasksRouter.patch('/:id', async (req, res) => {
        update.priority = priority;
     }
 
+    if (tag !== undefined) {
+        if(tag !== null && !(TAGS as readonly string[]).includes(tag)) {
+            res.status(400).json({ error: 'tag must be design, frontend, bug, backend or null' });
+            return;
+        }
+        update.tag = tag;
+    }
+
     if (Object.keys(update).length === 0) {
-        res.status(400).json({ error: 'title, description, dueDate or priority is needed' });
+        res.status(400).json({ error: 'title, description, dueDate, priority or tag is needed' });
         return;
     }
 

@@ -2,6 +2,7 @@ import { Schema, model } from 'mongoose';
 
 export const STATUSES = ['todo', 'doing', 'done'] as const;
 export const PRIORITIES = ['low', 'medium', 'high'] as const;
+export const TAGS = ['design', 'frontend', 'bug', 'backend'] as const;
 
 const taskSchema = new Schema(
     {
@@ -11,6 +12,7 @@ const taskSchema = new Schema(
         description: { type: String, trim: true, maxlength: 1000, default: ''},
         dueDate: { type: Date, default: null },
         priority: { type: String, enum: PRIORITIES, default: 'medium' },
+        tag: { type: String, enum: TAGS, default: null },
         ownerId: {type: String, required: true, index: true},
     },
     {

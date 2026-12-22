@@ -17,6 +17,7 @@
 :host(:hover) {
     box-shadow: 0 7px 15px rgb(38 28 53 / 0.08);
 }
+
 input,
 textarea {
     width: 100%;
@@ -115,13 +116,22 @@ span {
     font-weight: 500;
 }
 
-.priority {
-    align-self: flex-start;
+.priority, .tag {
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: capitalize;
+}
+
+.pills {
+    display: flex;
+    gap: 6px;
+}
+
+.tag {
+    background: var(--color-accent-soft);
+    color: var(--color-accent)
 }
 
 .priority.low {
@@ -137,4 +147,10 @@ span {
 .priority.high {
     background: #fde8e8;
     color: #c0262d;
+}
+
+.prio-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }

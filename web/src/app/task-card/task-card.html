@@ -1,6 +1,6 @@
 @if (editing()) {
 <input #editInput maxlength="200" [value]="task().title"
-    (keydown.enter)="submit(editInput.value, editDescription.value, editDueDate.value, editPriority.value)"
+    (keydown.enter)="submit(editInput.value, editDescription.value, editDueDate.value, editPriority.value, editTag.value)"
     (keydown.escape)="editCancel.emit()" />
 <textarea #editDescription maxlength="1000" rows="3" placeholder="Add a description..."
     [value]="task().description"></textarea>
@@ -10,16 +10,33 @@
     <option value="medium">Medium</option>
     <option value="high">High</option>
 </select>
+<select #editTag aria-label="Tag" [value]="task().tag ?? ''">
+    <option value="">No tag</option>
+    <option value="design">Design</option>
+    <option value="frontend">Frontend</option>
+    <option value="bug">Bug</option>
+    <option value="backend">Backend</option>
+</select>
+
 <div class="edit-actions">
     <button class="cancel" (click)="editCancel.emit()">Cancel</button>
     <button class="save"
-        (click)="submit(editInput.value, editDescription.value, editDueDate.value, editPriority.value)">Save</button>
+        (click)="submit(editInput.value, editDescription.value, editDueDate.value, editPriority.value, editTag.value)">Save</button>
 </div>
 } @else {
-<div class="priority" [class]="task().priority">{{ task().priority }}</div>
+<div class="prio-options">
+    <div class="pills">
+        <div class="priority" [class]="task().priority">{{ task().priority }}</div>
+        @if (task().tag) {
+            <div class="tag">{{ task().tag }}</div>
+        }
+    </div>
+    <button [cdkMenuTriggerFor]="menu" aria-label="Task options">•••</button>
+</div>
+
 <div class="top">
     <span (dblclick)="editStart.emit()">{{ task().title }}</span>
-    <button [cdkMenuTriggerFor]="menu" aria-label="Task options">•••</button>
+
     <ng-template #menu>
         <div class="menu" cdkMenu>
             <button cdkMenuItem (cdkMenuItemTriggered)="editStart.emit()">Edit</button>
