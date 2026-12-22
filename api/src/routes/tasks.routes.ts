@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { Task, STATUSES } from '../models/tasks.model.js'
+import { Task, STATUSES, PRIORITIES } from '../models/tasks.model.js'
 import { Board } from '../models/board.models.js';
 import { exampleTasks } from '../seed/example-tasks.js';
 
@@ -44,10 +44,10 @@ tasksRouter.post('/', async (req, res) => {
 
 tasksRouter.patch('/:id', async (req, res) => {
 
-    const { title, description, dueDate } = req.body ?? {};
+    const { title, description, dueDate, priority } = req.body ?? {};
 
 
-    const update: { title?: string; description?: string; dueDate?: Date | null } = {};
+    const update: { title?: string; description?: string; dueDate?: Date | null; priority?: string } = {};
     if (typeof title === 'string') update.title = title;
     if (typeof description === 'string') update.description = description;
 
@@ -61,8 +61,16 @@ tasksRouter.patch('/:id', async (req, res) => {
         update.dueDate = date;
     }
 
+    if (priority !== undefined) {
+        if(!(PRIORITIES as readonly string[]).includes(priority)) {
+            res.status(400).json({ error: 'priority must be low, medium or high' });
+            return;
+        }
+       update.priority = priority;
+    }
+
     if (Object.keys(update).length === 0) {
-        res.status(400).json({ error: 'title, description or dueDate is needed' });
+        res.status(400).json({ error: 'title, description, dueDate or priority is needed' });
         return;
     }
 
@@ -81,7 +89,7 @@ tasksRouter.patch('/:id', async (req, res) => {
 
 });
 
-//PATCH flytta en uppgift (drag and drop)
+//PATCH Move a task (drag and drop)
 
 tasksRouter.patch('/:id/move', async (req, res) => {
     const { status, order } = req.body ?? {};

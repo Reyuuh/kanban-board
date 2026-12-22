@@ -1,15 +1,22 @@
 @if (editing()) {
 <input #editInput maxlength="200" [value]="task().title"
-    (keydown.enter)="submit(editInput.value, editDescription.value, editDueDate.value)"
+    (keydown.enter)="submit(editInput.value, editDescription.value, editDueDate.value, editPriority.value)"
     (keydown.escape)="editCancel.emit()" />
 <textarea #editDescription maxlength="1000" rows="3" placeholder="Add a description..."
     [value]="task().description"></textarea>
 <input #editDueDate type="date" aria-label="Due date" [value]="task().dueDate?.slice(0,10) ?? ''" />
+<select #editPriority aria-label="Priority" [value]="task().priority">
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+</select>
 <div class="edit-actions">
     <button class="cancel" (click)="editCancel.emit()">Cancel</button>
-    <button class="save" (click)="submit(editInput.value, editDescription.value, editDueDate.value)">Save</button>
+    <button class="save"
+        (click)="submit(editInput.value, editDescription.value, editDueDate.value, editPriority.value)">Save</button>
 </div>
 } @else {
+<div class="priority" [class]="task().priority">{{ task().priority }}</div>
 <div class="top">
     <span (dblclick)="editStart.emit()">{{ task().title }}</span>
     <button [cdkMenuTriggerFor]="menu" aria-label="Task options">•••</button>

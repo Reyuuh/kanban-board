@@ -114,3 +114,27 @@ span {
     overflow-wrap: anywhere;
     font-weight: 500;
 }
+
+.priority {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.priority.low {
+    background: #e6f4ea;
+    color: #1e7b3a;
+}
+
+.priority.medium {
+    background: #fff4e0;
+    color: #a15c00;
+}
+
+.priority.high {
+    background: #fde8e8;
+    color: #c0262d;
+}

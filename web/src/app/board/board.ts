@@ -47,7 +47,7 @@ export class Board {
 
  protected saveEdit(id: string, changes: TaskEdit) {
   const title = changes.title.trim();
-  if (title) this.taskService.update(id, {title, description: changes.description.trim(), dueDate: changes.dueDate });
+  if (title) this.taskService.update(id, {...changes, title, description: changes.description.trim() });
   this.cancelEdit();
  }
 
