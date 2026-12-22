@@ -8,6 +8,7 @@ const taskSchema = new Schema(
         status: { type: String, enum: STATUSES, default: 'todo', required: true },
         order: { type: Number, required: true, default: 0 },
         description: { type: String, trim: true, maxlength: 1000, default: ''},
+        dueDate: { type: Date, default: null },
         ownerId: {type: String, required: true, index: true},
     },
     {

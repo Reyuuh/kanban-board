@@ -104,6 +104,9 @@ button:hover {
     padding-top: 8px;
     font-size: 0.75rem;
     color: var(--color-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 span {

@@ -44,15 +44,25 @@ tasksRouter.post('/', async (req, res) => {
 
 tasksRouter.patch('/:id', async (req, res) => {
 
-    const { title, description } = req.body ?? {};
+    const { title, description, dueDate } = req.body ?? {};
 
 
-    const update: { title?: string; description?: string } = {};
+    const update: { title?: string; description?: string; dueDate?: Date | null } = {};
     if (typeof title === 'string') update.title = title;
     if (typeof description === 'string') update.description = description;
 
+    if (dueDate === null) update.dueDate = null;
+    if (typeof dueDate === 'string') {
+        const date = new Date(dueDate);
+        if (Number.isNaN(date.getTime())) {
+            res.status(400).json({ error: 'dueDate must be a valid date' });
+            return;
+        }
+        update.dueDate = date;
+    }
+
     if (Object.keys(update).length === 0) {
-        res.status(400).json({ error: 'title or description is needed' });
+        res.status(400).json({ error: 'title, description or dueDate is needed' });
         return;
     }
 
@@ -89,7 +99,7 @@ tasksRouter.patch('/:id/move', async (req, res) => {
 
     // 1. Close the gap in the old column
     await Task.updateMany(
-        { ownerId: req.ownerId, status: task.status, order: { $gt: task.order }},
+        { ownerId: req.ownerId, status: task.status, order: { $gt: task.order } },
         { $inc: { order: -1 } },
     );
 
@@ -99,7 +109,7 @@ tasksRouter.patch('/:id/move', async (req, res) => {
 
     // 3. Make room in the new column
     await Task.updateMany(
-        { ownerId: req.ownerId, status, order:{$gte: newOrder }, _id: { $ne: task._id } },
+        { ownerId: req.ownerId, status, order: { $gte: newOrder }, _id: { $ne: task._id } },
         { $inc: { order: 1 } },
     );
 

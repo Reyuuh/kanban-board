@@ -19,6 +19,10 @@ export class TaskCard {
   readonly editCancel = output<void>();
   readonly remove = output<void>();
 
+  protected submit(title: string, description: string, dueDate: string) {
+    this.save.emit({ title, description, dueDate: dueDate || null });
+  }
+
   private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
 
   constructor() {

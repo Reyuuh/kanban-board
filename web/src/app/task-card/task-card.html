@@ -1,11 +1,13 @@
 @if (editing()) {
-<input #editInput maxlength="200" [value]="task().title" (keydown.enter)="save.emit({ title: editInput.value, description: editDescription.value })"
+<input #editInput maxlength="200" [value]="task().title"
+    (keydown.enter)="submit(editInput.value, editDescription.value, editDueDate.value)"
     (keydown.escape)="editCancel.emit()" />
 <textarea #editDescription maxlength="1000" rows="3" placeholder="Add a description..."
     [value]="task().description"></textarea>
+<input #editDueDate type="date" aria-label="Due date" [value]="task().dueDate?.slice(0,10) ?? ''" />
 <div class="edit-actions">
     <button class="cancel" (click)="editCancel.emit()">Cancel</button>
-    <button class="save" (click)="save.emit({ title: editInput.value, description: editDescription.value })">Save</button>
+    <button class="save" (click)="submit(editInput.value, editDescription.value, editDueDate.value)">Save</button>
 </div>
 } @else {
 <div class="top">
@@ -19,10 +21,18 @@
     </ng-template>
 </div>
 @if (task().description) {
-    <p class="description">{{ task().description }}</p>
+<p class="description">{{ task().description }}</p>
 }
 <div class="meta">
-    Created {{ task().createdAt | date: 'MMM d' }}
+    <div>
+        Created {{ task().createdAt | date: 'MMM d' }}
+        @if (task().updatedAt !== task().createdAt) {
+        · Updated {{ task().updatedAt | date: 'MMM d' }}
+        }
+    </div>
+    @if (task().dueDate) {
+    <div class="due">Due {{ task().dueDate |date: 'MMM d' : 'UTC' }}</div>
+    }
 </div>
 
 
